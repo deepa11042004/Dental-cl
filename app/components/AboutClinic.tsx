@@ -28,8 +28,8 @@ export default function AboutClinic() {
               className="relative w-full h-[95%] rounded-[32px] overflow-hidden shadow-xl border border-slate-200"
             >
               <Image
-                src="https://images.unsplash.com/photo-1594824813573-246434de83fb?auto=format&fit=crop&q=80&w=800"
-                alt="Dr. Rohan Chandra - Founder of Aura Dental Luxury Studio"
+                src="/images/doctor-rohan.png"
+                alt="Dr. Rohan Chandra - Founder of Aura Dental Clinic"
                 fill
                 className="object-cover"
               />
@@ -56,7 +56,7 @@ export default function AboutClinic() {
               About Our Dental Clinic
             </h2>
             <p className="font-sans text-text-secondary text-base mt-4 leading-relaxed">
-              Established in the heart of South Delhi, Aura Dental Luxury Studio has spent over a decade delivering patient-first dental care. We specialize in complex full-mouth rehabilitation, premium dental implants, aesthetic smile corrections, and invisible aligners.
+              Established in the heart of South Delhi, Aura Dental Clinic has spent over a decade delivering patient-first dental care. We specialize in complex full-mouth rehabilitation, premium dental implants, aesthetic smile corrections, and invisible aligners.
             </p>
 
             {/* Mission & Vision Cards */}

@@ -24,7 +24,7 @@ export default function ContactSection() {
           {/* Left Column: Google Maps */}
           <div className="lg:col-span-6 rounded-3xl overflow-hidden shadow-md border border-slate-200/50 h-[380px] md:h-[480px] lg:h-auto min-h-[380px] relative">
             <iframe
-              title="Aura Dental Luxury Studio Location Map"
+              title="Aura Dental Clinic Location Map"
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3505.5161048633346!2d77.2409!3d28.5342!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce3d2aaaaaaaaaaaa%3A0x123456789abcdef!2sM-Block%20Market%2C%20Greater%20Kailash%20II%2C%20New%20Delhi%2C%20Delhi%20110048!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
               width="100%"
               height="100%"

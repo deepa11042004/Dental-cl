@@ -14,8 +14,8 @@ export default function VideoTestimonials() {
       name: "Rohan Mathur",
       loc: "Greater Kailash, Delhi",
       treatment: "Full-Mouth Dental Implants",
-      title: "How I Restored My Bite & Confidence",
-      thumbnail: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800",
+      title: "How I Restored My Bite & Confidence (10s)",
+      thumbnail: "/images/patient-male.png",
       videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4", // Royalty free test video
       desc: "Rohan lost multiple teeth due to an accident. Dr. Rohan Chandra performed full mouth rehabilitation with immediate loading implants.",
     },
@@ -24,20 +24,10 @@ export default function VideoTestimonials() {
       name: "Meenakshi Roy",
       loc: "Vasant Vihar, Delhi",
       treatment: "Smile Design (8 Veneers)",
-      title: "Transforming My Smile for My Wedding",
-      thumbnail: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=800",
+      title: "Transforming My Smile for My Wedding (10s)",
+      thumbnail: "/images/patient-female.png",
       videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
       desc: "Meenakshi wanted to fix midline gaps and yellowing before her wedding. Her smile makeover took only two sessions.",
-    },
-    {
-      id: "aligners-review",
-      name: "Dr. Kavita Sharma",
-      loc: "Gurugram, NCR",
-      treatment: "Clear Aligners",
-      title: "Invisalign Treatment Honest Review",
-      thumbnail: "https://images.unsplash.com/photo-1594824813573-246434de83fb?auto=format&fit=crop&q=80&w=800",
-      videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
-      desc: "Kavita is a clinical practitioner who wanted alignment without the aesthetic distraction of metallic braces. She chose clear aligners.",
     },
   ];
 
@@ -59,7 +49,7 @@ export default function VideoTestimonials() {
         </div>
 
         {/* Video Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {videos.map((vid, idx) => (
             <motion.div
               key={vid.id}

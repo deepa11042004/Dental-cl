@@ -7,27 +7,27 @@ export default function ClinicGallery() {
   const images = [
     {
       title: "Luxury Lounge & Reception",
-      img: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=800",
+      img: "/images/clinic-reception.png",
       size: "lg:col-span-2 lg:row-span-1",
     },
     {
       title: "Advanced Operatory 1",
-      img: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=800",
+      img: "/images/clinic-operatory.png",
       size: "lg:col-span-1 lg:row-span-1",
     },
     {
       title: "Consultation Suite",
-      img: "https://images.unsplash.com/photo-1579684389782-64d84b5e901a?auto=format&fit=crop&q=80&w=800",
+      img: "/images/clinic-lounge.png",
       size: "lg:col-span-1 lg:row-span-2",
     },
     {
       title: "Class-B Autoclave Sterilization Room",
-      img: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=800",
+      img: "https://images.unsplash.com/photo-1579684288025-aa47715fd625?auto=format&fit=crop&q=80&w=800",
       size: "lg:col-span-1 lg:row-span-1",
     },
     {
       title: "In-House Digital CAD/CAM Lab",
-      img: "https://images.unsplash.com/photo-1513224502586-d1e602410265?auto=format&fit=crop&q=80&w=800",
+      img: "/images/clinic-lab.png",
       size: "lg:col-span-2 lg:row-span-1",
     },
   ];
@@ -42,7 +42,7 @@ export default function ClinicGallery() {
             Visual Tour
           </span>
           <h2 className="font-poppins font-bold text-3xl md:text-[40px] leading-tight text-text-primary mt-2">
-            Inside Aura Luxury Studio
+            Inside Aura Dental Clinic
           </h2>
           <p className="font-sans text-text-secondary text-base mt-4">
             Take a virtual tour of our premium infrastructure, waiting lounges, surgical suites, and sterilization labs in South Delhi.

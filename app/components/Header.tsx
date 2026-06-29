@@ -66,7 +66,7 @@ export default function Header({ onOpenBooking }: HeaderProps) {
                 AURA
               </span>
               <span className="font-sans text-[9px] uppercase tracking-[0.2em] font-semibold text-accent leading-none mt-1">
-                Dental Luxury Studio
+                Dental Clinic
               </span>
             </div>
           </Link>

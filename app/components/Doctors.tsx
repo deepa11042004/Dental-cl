@@ -17,7 +17,7 @@ export default function Doctors({ onOpenBooking }: DoctorsProps) {
       spec: "Senior Maxillofacial Implantologist",
       bio: "Trained in immediate loading implant systems in Germany. Completed over 5,000 implants.",
       achievement: "Fellow of ICOI (USA)",
-      img: "https://images.unsplash.com/photo-1625498542602-6bd584990960?auto=format&fit=crop&q=80&w=600",
+      img: "/images/doctor-rohan.png",
     },
     {
       name: "Dr. Ananya Sharma",
@@ -26,7 +26,7 @@ export default function Doctors({ onOpenBooking }: DoctorsProps) {
       spec: "Certified Clear Aligners & Invisalign Specialist",
       bio: "Aligners expert who has crafted over 1,200 smiles. Awarded top-performing clinical provider.",
       achievement: "Invisalign Diamond Provider",
-      img: "https://images.unsplash.com/photo-1594824813573-246434de83fb?auto=format&fit=crop&q=80&w=600",
+      img: "/images/doctor-ananya.png",
     },
     {
       name: "Dr. Kabir Malhotra",
@@ -35,7 +35,7 @@ export default function Doctors({ onOpenBooking }: DoctorsProps) {
       spec: "Root Canal Specialist & Micro-Endodontist",
       bio: "Specializes in single-sitting microscopic root canal therapy and aesthetic tooth restorations.",
       achievement: "Member of IES (India)",
-      img: "https://images.unsplash.com/photo-1607990283143-e81e7a2c93ab?auto=format&fit=crop&q=80&w=600",
+      img: "/images/doctor-kabir.png",
     },
     {
       name: "Dr. Meera Sen",
@@ -44,7 +44,7 @@ export default function Doctors({ onOpenBooking }: DoctorsProps) {
       spec: "Consultant Pediatric & Preventive Dentist",
       bio: "Highly experienced in child dental care, special needs kids care, and preventive sealants.",
       achievement: "Author of Pediatric Oral Care guides",
-      img: "https://images.unsplash.com/photo-1651008011912-b683e2635d0b?auto=format&fit=crop&q=80&w=600",
+      img: "/images/doctor-meera.png",
     },
   ];
 

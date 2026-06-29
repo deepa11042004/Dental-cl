@@ -34,13 +34,13 @@ export default function Footer() {
                   AURA
                 </span>
                 <span className="text-[9px] uppercase tracking-[0.2em] font-semibold text-accent leading-none mt-1">
-                  Dental Luxury Studio
+                  Dental Clinic
                 </span>
               </div>
             </Link>
             
             <p className="text-xs md:text-sm text-slate-500 leading-relaxed max-w-sm text-left">
-              Aura Dental Luxury Studio merges state-of-the-art digital dental diagnostics with world-class clinical expertise, delivering pain-free dental treatments in high-end, sterilized clinical environments in New Delhi.
+              Aura Dental Clinic merges state-of-the-art digital dental diagnostics with world-class clinical expertise, delivering pain-free dental treatments in high-end, sterilized clinical environments in New Delhi.
             </p>
 
             <div className="mt-6 flex items-center gap-2 text-xs font-bold text-slate-350 bg-slate-900/50 border border-slate-800/80 px-3.5 py-2 rounded-xl">
@@ -143,7 +143,7 @@ export default function Footer() {
         <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] md:text-xs text-slate-600">
           
           <div className="text-center sm:text-left">
-            © {new Date().getFullYear()} Aura Dental Luxury Studio. All Rights Reserved.
+            © {new Date().getFullYear()} Aura Dental Clinic. All Rights Reserved.
           </div>
 
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">

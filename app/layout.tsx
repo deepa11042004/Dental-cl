@@ -17,7 +17,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Aura Dental Luxury Studio | Best Dental Clinic in Delhi NCR",
+  title: "Aura Dental Clinic | Best Dental Clinic in Delhi NCR",
   description: "Experience world-class dental care, implants, aligners, smile makeovers, and cosmetic dentistry at Delhi's premium dental clinic. Serving 50,000+ happy patients with 15+ years of clinical excellence.",
   keywords: [
     "Dental Clinic Delhi",
@@ -29,28 +29,28 @@ export const metadata: Metadata = {
     "Cosmetic Dentist Delhi",
     "Teeth Whitening Delhi",
     "Invisalign Delhi NCR",
-    "Aura Dental Studio Delhi",
+    "Aura Dental Clinic Delhi",
     "Premium Dental Clinic India"
   ],
   authors: [{ name: "Aura Dental Clinic Team" }],
-  creator: "Aura Dental Luxury Studio",
-  publisher: "Aura Dental Luxury Studio",
+  creator: "Aura Dental Clinic",
+  publisher: "Aura Dental Clinic",
   formatDetection: {
     email: false,
     address: true,
     telephone: true,
   },
   openGraph: {
-    title: "Aura Dental Luxury Studio | Best Dental Clinic in Delhi NCR",
+    title: "Aura Dental Clinic | Best Dental Clinic in Delhi NCR",
     description: "Experience world-class dental care, implants, aligners, smile makeovers, and cosmetic dentistry at Delhi's premium dental clinic.",
     url: "https://www.auradentaldelhi.in",
-    siteName: "Aura Dental Luxury Studio",
+    siteName: "Aura Dental Clinic",
     locale: "en_IN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aura Dental Luxury Studio | Best Dental Clinic in Delhi NCR",
+    title: "Aura Dental Clinic | Best Dental Clinic in Delhi NCR",
     description: "Transform your smile with advanced dentistry, digital scans, and pain-free treatments from experienced specialists.",
   },
   alternates: {
@@ -67,7 +67,7 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Dentist",
-    "name": "Aura Dental Luxury Studio",
+    "name": "Aura Dental Clinic",
     "image": "https://www.auradentaldelhi.in/images/clinic-exterior.jpg",
     "@id": "https://www.auradentaldelhi.in/#dentist",
     "url": "https://www.auradentaldelhi.in",

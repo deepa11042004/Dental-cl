@@ -12,7 +12,12 @@ export default function BlogSection() {
       date: "June 24, 2026",
       author: "Dr. Rohan Chandra",
       excerpt: "Thinking about dental implants? Learn what to expect during the implant surgery, the osseointegration timeline, and average costs in Delhi NCR.",
-      img: "https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&q=80&w=400",
+      img: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=80&w=400",
+      tips: [
+        "Avoid biting extremely hard foods directly with implant crowns.",
+        "Clean around the implant crown using a soft interdental brush.",
+        "Schedule clinical checks every 6 months to verify bone fusion."
+      ]
     },
     {
       title: "Why Clear Aligners Are Replacing Traditional Metal Braces",
@@ -21,6 +26,11 @@ export default function BlogSection() {
       author: "Dr. Ananya Sharma",
       excerpt: "Discover how digital scans and customized thermoplastic alignment sheets allow you to straighten crooked teeth invisibly and comfortably.",
       img: "https://images.unsplash.com/photo-1513224502586-d1e602410265?auto=format&fit=crop&q=80&w=400",
+      tips: [
+        "Wear aligner trays for at least 20–22 hours daily.",
+        "Rinse aligners under lukewarm water, never hot water.",
+        "Always brush and floss before putting aligners back in."
+      ]
     },
     {
       title: "Daily Oral Hygiene Practices to Prevent Cavities and Gum Diseases",
@@ -28,7 +38,12 @@ export default function BlogSection() {
       date: "June 10, 2026",
       author: "Dr. Kabir Malhotra",
       excerpt: "Expert clinical tips on correct brushing motions, clinical flossing, interdental cleaning, and how dietary sugar influences oral microflora.",
-      img: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=400",
+      img: "https://images.unsplash.com/photo-1447433589675-4adf5662007a?auto=format&fit=crop&q=80&w=400",
+      tips: [
+        "Brush twice daily using circular motions for 2 full minutes.",
+        "Floss dental gaps daily to prevent interproximal decay.",
+        "Use an alcohol-free mouthwash for gum line sterilization."
+      ]
     },
   ];
 
@@ -58,7 +73,7 @@ export default function BlogSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="bg-white rounded-[24px] overflow-hidden border border-slate-200/60 hover:border-slate-300 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group"
+              className="bg-white rounded-[24px] overflow-hidden border border-slate-200/60 hover:border-slate-350 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group"
             >
               {/* Image */}
               <div className="relative h-[200px] w-full overflow-hidden bg-slate-50">
@@ -94,6 +109,21 @@ export default function BlogSection() {
                   <p className="font-sans text-xs text-text-secondary mt-3 leading-relaxed line-clamp-3">
                     {post.excerpt}
                   </p>
+
+                  {/* Doctor's Oral Tips */}
+                  <div className="mt-4 pt-4 border-t border-slate-100">
+                    <span className="text-[10px] uppercase tracking-wider font-extrabold text-secondary font-sans block mb-2">
+                      Doctor&apos;s Recommended Oral Tips:
+                    </span>
+                    <ul className="flex flex-col gap-1.5">
+                      {post.tips.map((tip, tIdx) => (
+                        <li key={tIdx} className="flex items-start gap-2 text-[11px] font-sans text-text-secondary leading-relaxed">
+                          <span className="w-1.5 h-1.5 rounded-full bg-success mt-1.5 shrink-0" />
+                          <span>{tip}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
 
                 {/* Read Link */}
