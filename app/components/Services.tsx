@@ -17,7 +17,6 @@ import {
   HeartHandshake,
   Wrench,
   Dna,
-  Heart,
 } from "lucide-react";
 import Image from "next/image";
 
@@ -43,7 +42,7 @@ export default function Services({ onOpenBooking }: ServicesProps) {
       title: "Smile Designing",
       desc: "Custom cosmetic makeovers merging alignment, veneers, and aesthetics.",
       icon: <Sparkles className="w-5 h-5" />,
-      img: "https://images.unsplash.com/photo-1579684389782-64d84b5e901a?auto=format&fit=crop&q=80&w=600",
+      img: "/images/smile-designing.png",
     },
     {
       title: "Teeth Whitening",
@@ -109,7 +108,7 @@ export default function Services({ onOpenBooking }: ServicesProps) {
       title: "Full Mouth Rehabilitation",
       desc: "Comprehensive restoration of chewing bites combining implants & crowns.",
       icon: <Wrench className="w-5 h-5" />,
-      img: "https://images.unsplash.com/photo-1504813184591-015556c5c722?auto=format&fit=crop&q=80&w=600",
+      img: "/images/full-mouth-rehabilitation.png",
     },
     {
       title: "Gum Treatment",
@@ -121,7 +120,7 @@ export default function Services({ onOpenBooking }: ServicesProps) {
       title: "Oral Surgery",
       desc: "Maxillofacial jaw corrections, biopsy, and complex facial trauma repairs.",
       icon: <Activity className="w-5 h-5" />,
-      img: "https://images.unsplash.com/photo-1579684288025-aa47715fd625?auto=format&fit=crop&q=80&w=600",
+      img: "/images/oral-surgery.png",
     },
   ];
 

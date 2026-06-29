@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Play, X, User, Heart, Sparkles, Star } from "lucide-react";
+import { Play, X, User, Star } from "lucide-react";
 import Image from "next/image";
 
 export default function VideoTestimonials() {
@@ -16,7 +16,7 @@ export default function VideoTestimonials() {
       treatment: "Full-Mouth Dental Implants",
       title: "How I Restored My Bite & Confidence (10s)",
       thumbnail: "/images/patient-male.png",
-      videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4", // Royalty free test video
+      videoUrl: "/videos/patient-video-1.mp4", // Royalty free 10s patient video
       desc: "Rohan lost multiple teeth due to an accident. Dr. Rohan Chandra performed full mouth rehabilitation with immediate loading implants.",
     },
     {
@@ -26,7 +26,7 @@ export default function VideoTestimonials() {
       treatment: "Smile Design (8 Veneers)",
       title: "Transforming My Smile for My Wedding (10s)",
       thumbnail: "/images/patient-female.png",
-      videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+      videoUrl: "/videos/patient-video-2.mp4", // Royalty free 10s patient video
       desc: "Meenakshi wanted to fix midline gaps and yellowing before her wedding. Her smile makeover took only two sessions.",
     },
   ];

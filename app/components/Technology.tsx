@@ -11,7 +11,7 @@ export default function Technology() {
       desc: "Produces high-definition digital 3D models of your teeth in under 2 minutes. Eliminates the need for messy, uncomfortable tray impressions.",
       benefit: "Extremely comfortable & highly precise crown fitting.",
       icon: <Laptop className="w-5 h-5" />,
-      img: "https://images.unsplash.com/photo-1447433589675-4adf5662007a?auto=format&fit=crop&q=80&w=400",
+      img: "/images/intraoral-3d-scanner.png",
     },
     {
       title: "In-House CAD/CAM Milling",
@@ -46,7 +46,7 @@ export default function Technology() {
       desc: "Produces comprehensive 3D dental X-Rays of jaw bones, nerve pathways, and sinuses. Provides 90% less radiation exposure than medical CT machines.",
       benefit: "Ensures precise implant and wisdom tooth pre-surgery planning.",
       icon: <Award className="w-5 h-5" />,
-      img: "https://images.unsplash.com/photo-1504813184591-015556c5c722?auto=format&fit=crop&q=80&w=400",
+      img: "/images/cone-beam-ct.png",
     },
   ];
 

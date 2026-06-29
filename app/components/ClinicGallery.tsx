@@ -22,7 +22,7 @@ export default function ClinicGallery() {
     },
     {
       title: "Class-B Autoclave Sterilization Room",
-      img: "https://images.unsplash.com/photo-1579684288025-aa47715fd625?auto=format&fit=crop&q=80&w=800",
+      img: "/images/class-b-autoclave.png",
       size: "lg:col-span-1 lg:row-span-1",
     },
     {

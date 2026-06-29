@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Sparkles, Phone, Award, ShieldAlert } from "lucide-react";
+import { X, Sparkles, Phone, Award } from "lucide-react";
 
 interface ExitIntentModalProps {
   onOpenBooking: () => void;
@@ -15,21 +15,20 @@ export default function ExitIntentModal({ onOpenBooking }: ExitIntentModalProps)
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
-    // Check if user has already dismissed or completed this modal in this session
-    const hasSeen = sessionStorage.getItem("exit_intent_seen");
-    if (hasSeen) return;
+    // Check if user has already seen this promo modal using a persistent cookie
+    const match = document.cookie.match(new RegExp('(^| )promo_popup_seen=([^;]+)'));
+    const hasSeen = match ? match[2] : null;
+    if (hasSeen === "true") return;
 
-    const handleMouseLeave = (e: MouseEvent) => {
-      // Check if mouse left from the top of the viewport (which indicates exiting/tab change)
-      if (e.clientY < 20) {
-        setIsOpen(true);
-        sessionStorage.setItem("exit_intent_seen", "true");
-      }
-    };
+    // Show the popup after 10 seconds of navigating/staying on the site
+    const timer = setTimeout(() => {
+      setIsOpen(true);
+      // Immediately set the cookie so it doesn't show again in future sessions or visits
+      document.cookie = "promo_popup_seen=true; max-age=31536000; path=/; SameSite=Lax";
+    }, 10000);
 
-    document.addEventListener("mouseleave", handleMouseLeave);
     return () => {
-      document.removeEventListener("mouseleave", handleMouseLeave);
+      clearTimeout(timer);
     };
   }, []);
 
