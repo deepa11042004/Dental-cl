@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { Plus, Pencil, Trash2, Star, ImageOff } from "lucide-react";
-import Topbar from "../components/Topbar";
+import AnimatedTopbar from "../components/AnimatedTopbar";
 import DataTable, { Column } from "../components/DataTable";
 import ConfirmModal from "../components/ConfirmModal";
 import { useToast } from "../components/ToastProvider";
@@ -77,7 +78,7 @@ export default function TestimonialsPage() {
       key: "patient_name",
       header: "Patient",
       render: (t) => (
-        <div>
+        <div className="flex flex-col">
           <p className="font-semibold">{t.patient_name}</p>
           <p className="text-xs text-text-secondary">{t.treatment_received}</p>
         </div>
@@ -123,8 +124,8 @@ export default function TestimonialsPage() {
   ];
 
   return (
-    <div>
-      <Topbar title="Testimonials" />
+    <div className="flex flex-col">
+      <AnimatedTopbar  title="Testimonials" />
       <div className="p-6 md:p-10 flex flex-col gap-5">
         <div className="flex justify-end">
           <button
@@ -167,3 +168,6 @@ export default function TestimonialsPage() {
     </div>
   );
 }
+
+
+

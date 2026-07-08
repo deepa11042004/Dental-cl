@@ -1,10 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { Plus, Pencil, Trash2, CheckCircle2, XCircle, CalendarCheck } from "lucide-react";
-import Topbar from "../components/Topbar";
+import AnimatedTopbar from "../components/AnimatedTopbar";
 import DataTable, { Column } from "../components/DataTable";
-import StatusBadge from "../components/StatusBadge";
+import AnimatedStatusBadge from "../components/AnimatedStatusBadge";
 import ConfirmModal from "../components/ConfirmModal";
 import { useToast } from "../components/ToastProvider";
 import { Appointment, AppointmentStatus, appointmentsApi } from "@/lib/api/appointments";
@@ -85,7 +86,7 @@ export default function AppointmentsPage() {
       key: "patient",
       header: "Patient",
       render: (a) => (
-        <div>
+        <div className="flex flex-col">
           <p className="font-semibold">{a.Patient ? `${a.Patient.first_name} ${a.Patient.last_name}` : "-"}</p>
           <p className="text-xs text-text-secondary">{a.Patient?.phone}</p>
         </div>
@@ -95,7 +96,7 @@ export default function AppointmentsPage() {
       key: "doctor",
       header: "Doctor / Treatment",
       render: (a) => (
-        <div>
+        <div className="flex flex-col">
           <p>{a.Doctor?.name}</p>
           <p className="text-xs text-text-secondary">{a.Treatment?.treatment_name}</p>
         </div>
@@ -105,13 +106,13 @@ export default function AppointmentsPage() {
       key: "datetime",
       header: "Date & Time",
       render: (a) => (
-        <div>
+        <div className="flex flex-col">
           <p>{a.appointment_date}</p>
           <p className="text-xs text-text-secondary">{a.appointment_time?.slice(0, 5)}</p>
         </div>
       ),
     },
-    { key: "status", header: "Status", render: (a) => <StatusBadge status={a.status} /> },
+    { key: "status", header: "Status", render: (a) => <AnimatedStatusBadge status={a.status} /> },
     {
       key: "actions",
       header: "Actions",
@@ -170,31 +171,49 @@ export default function AppointmentsPage() {
   ];
 
   return (
-    <div>
-      <Topbar title="Appointments" />
-      <div className="p-6 md:p-10 flex flex-col gap-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <select
+    <div className="flex flex-col min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50/50">
+      <AnimatedTopbar title="Appointments" />
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.4 }}
+        className="flex-1 px-6 md:px-10 py-8 md:py-12 flex flex-col gap-6"
+      >
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1, duration: 0.4 }}
+          className="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        >
+          <motion.select
+            whileHover={{ scale: 1.02 }}
             value={status}
             onChange={(e) => setStatus(e.target.value)}
-            className="px-4 py-2.5 rounded-xl border border-slate-200 font-sans text-sm w-fit focus:outline-none focus:ring-2 focus:ring-secondary/50"
+            className="px-4 py-3 rounded-2xl border border-slate-200/80 bg-white hover:bg-gradient-to-br hover:from-slate-50 hover:to-slate-100 font-sans text-sm w-fit focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all shadow-sm"
           >
             {STATUS_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
                 {opt.label}
               </option>
             ))}
-          </select>
-          <button
+          </motion.select>
+
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
             onClick={() => {
               setEditingAppointment(null);
               setModalOpen(true);
             }}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white font-poppins font-bold text-sm shadow-md shadow-primary/20 transition-colors w-fit"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-primary to-primary-dark hover:shadow-lg text-white font-poppins font-bold text-sm shadow-md shadow-primary/20 transition-all w-fit"
           >
-            <Plus className="w-4 h-4" /> Book Appointment
-          </button>
-        </div>
+            <motion.div animate={{ rotate: 360 }} transition={{ duration: 20, repeat: Infinity, ease: "linear" }}>
+              <Plus className="w-4 h-4" />
+            </motion.div>
+            Book Appointment
+          </motion.button>
+        </motion.div>
 
         <DataTable
           columns={columns}
@@ -205,7 +224,7 @@ export default function AppointmentsPage() {
           pagination={{ totalItems, totalPages, currentPage: page, pageSize: 10 }}
           onPageChange={setPage}
         />
-      </div>
+      </motion.div>
 
       <AppointmentFormModal
         open={modalOpen}
@@ -225,3 +244,6 @@ export default function AppointmentsPage() {
     </div>
   );
 }
+
+
+

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import {
   Stethoscope,
   Users,
@@ -11,9 +10,14 @@ import {
   MessageSquareQuote,
   Mail,
   Clock,
+  ArrowUpRight,
 } from "lucide-react";
-import Topbar from "../components/Topbar";
-import StatusBadge from "../components/StatusBadge";
+import { motion } from "framer-motion";
+import AnimatedTopbar from "../components/AnimatedTopbar";
+import AnimatedStatisticCard from "../components/AnimatedStatisticCard";
+import AnimatedPanelCard from "../components/AnimatedPanelCard";
+import AnimatedListItem from "../components/AnimatedListItem";
+import AnimatedStatusBadge from "../components/AnimatedStatusBadge";
 import { dashboardApi, DashboardSummary } from "@/lib/api/dashboard";
 import { getErrorMessage } from "@/lib/api/types";
 
@@ -33,11 +37,21 @@ const TILES: {
   { key: "totalContactInquiries", label: "Contact inquiries", icon: Mail, href: "/admin/inquiries", tone: "slate" },
 ];
 
-const TONE_STYLES: Record<string, string> = {
-  primary: "bg-primary/10 text-primary",
-  secondary: "bg-secondary/10 text-secondary",
-  accent: "bg-accent/15 text-accent-dark",
-  slate: "bg-slate-100 text-slate-500",
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.05,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const errorVariants = {
+  hidden: { opacity: 0, y: -10 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
+  exit: { opacity: 0, y: -10, transition: { duration: 0.2 } },
 };
 
 export default function DashboardPage() {
@@ -64,88 +78,163 @@ export default function DashboardPage() {
   }, []);
 
   return (
-    <div>
-      <Topbar title="Dashboard" />
-      <div className="p-6 md:p-10 flex flex-col gap-8">
+    <div className="flex flex-col min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50/50">
+      <AnimatedTopbar title="Dashboard" />
+
+      <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={containerVariants}
+        className="flex-1 px-6 md:px-10 py-8 md:py-12 flex flex-col gap-8"
+      >
         {error && (
-          <div className="bg-red-50 border border-red-200 rounded-xl px-4 py-3 text-red-600 font-sans text-sm">{error}</div>
+          <motion.div
+            variants={errorVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            className="relative overflow-hidden rounded-3xl px-6 py-4 text-red-700 font-sans text-sm backdrop-blur-xl"
+          >
+            <div className="absolute inset-0 bg-gradient-to-r from-red-50/90 to-red-100/50 border border-red-200/60" />
+            <motion.div
+              className="absolute -top-20 -right-20 w-40 h-40 bg-red-300/20 rounded-full blur-3xl"
+              animate={{ y: [0, 10, 0] }}
+              transition={{ duration: 4, repeat: Infinity }}
+            />
+            <div className="relative z-10">{error}</div>
+          </motion.div>
         )}
 
-        {/* KPI stat tiles */}
-        <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-7 gap-4">
-          {TILES.map((tile) => {
+        {/* Statistics Grid */}
+        <motion.div
+          variants={containerVariants}
+          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-4 md:gap-5"
+        >
+          {TILES.map((tile, index) => {
             const Icon = tile.icon;
-            const value = summary?.counts[tile.key];
+            const value = summary?.counts[tile.key] ?? 0;
             return (
-              <Link
+              <AnimatedStatisticCard
                 key={tile.key}
                 href={tile.href}
-                className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all p-5 flex flex-col gap-3"
-              >
-                <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${TONE_STYLES[tile.tone]}`}>
-                  <Icon className="w-4.5 h-4.5" />
-                </div>
-                <div>
-                  <p className="font-sans text-[15px] font-semibold text-text-primary tabular-nums">
-                    {loading ? <span className="inline-block h-5 w-10 bg-slate-100 rounded animate-pulse" /> : (value ?? 0).toLocaleString()}
-                  </p>
-                  <p className="font-sans text-[11px] text-text-secondary mt-0.5">{tile.label}</p>
-                </div>
-              </Link>
+                icon={<Icon className="w-5 h-5" />}
+                label={tile.label}
+                value={value}
+                tone={tile.tone}
+                delay={index * 0.08}
+                loading={loading}
+              />
             );
           })}
-        </div>
+        </motion.div>
 
-        {/* Recent activity panels */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="bg-white rounded-3xl border border-slate-100 shadow-sm p-6">
-            <h3 className="font-poppins font-bold text-base text-text-primary mb-4">Recent Appointments</h3>
-            {loading && <p className="text-sm text-text-secondary font-sans">Loading...</p>}
-            {!loading && (summary?.recentAppointments.length ?? 0) === 0 && (
-              <p className="text-sm text-text-secondary font-sans">No appointments booked yet.</p>
-            )}
-            <div className="flex flex-col divide-y divide-slate-50">
-              {summary?.recentAppointments.map((a) => (
-                <div key={a.id} className="py-3 flex items-center justify-between gap-3">
-                  <div className="min-w-0">
+        {/* Divider */}
+        <motion.div
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ delay: 0.4, duration: 0.6 }}
+          className="h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent"
+        />
+
+        {/* Recent Activity Section */}
+        <motion.div
+          variants={containerVariants}
+          className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8"
+        >
+          {/* Recent Appointments */}
+          <AnimatedPanelCard title="Recent Appointments" delay={0.4}>
+            {loading ? (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="py-8 flex justify-center"
+              >
+                <motion.div
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                  className="w-6 h-6 border-2 border-primary/30 border-t-primary rounded-full"
+                />
+              </motion.div>
+            ) : (summary?.recentAppointments.length ?? 0) === 0 ? (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="py-8 text-center"
+              >
+                <p className="text-sm text-text-secondary font-sans">No appointments booked yet.</p>
+              </motion.div>
+            ) : (
+              summary?.recentAppointments.map((appointment, idx) => (
+                <AnimatedListItem key={appointment.id} index={idx}>
+                  <div className="min-w-0 flex-1">
                     <p className="font-sans text-sm font-semibold text-text-primary truncate">
-                      {a.Patient ? `${a.Patient.first_name} ${a.Patient.last_name}` : "Unknown patient"}
+                      {appointment.Patient
+                        ? `${appointment.Patient.first_name} ${appointment.Patient.last_name}`
+                        : "Unknown patient"}
                     </p>
                     <p className="font-sans text-xs text-text-secondary truncate">
-                      {a.Treatment?.treatment_name} &middot; Dr. {a.Doctor?.name}
+                      {appointment.Treatment?.treatment_name} &middot; Dr. {appointment.Doctor?.name}
                     </p>
                     <p className="font-sans text-[11px] text-slate-400 flex items-center gap-1 mt-0.5">
-                      <Clock className="w-3 h-3" /> {a.appointment_date} at {a.appointment_time}
+                      <Clock className="w-3 h-3" /> {appointment.appointment_date} at{" "}
+                      {appointment.appointment_time}
                     </p>
                   </div>
-                  <StatusBadge status={a.status} />
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="bg-white rounded-3xl border border-slate-100 shadow-sm p-6">
-            <h3 className="font-poppins font-bold text-base text-text-primary mb-4">Recent Patients</h3>
-            {loading && <p className="text-sm text-text-secondary font-sans">Loading...</p>}
-            {!loading && (summary?.recentPatients.length ?? 0) === 0 && (
-              <p className="text-sm text-text-secondary font-sans">No patients registered yet.</p>
+                  <div className="shrink-0">
+                    <AnimatedStatusBadge status={appointment.status} />
+                  </div>
+                </AnimatedListItem>
+              ))
             )}
-            <div className="flex flex-col divide-y divide-slate-50">
-              {summary?.recentPatients.map((p) => (
-                <div key={p.id} className="py-3 flex items-center justify-between gap-3">
-                  <div className="min-w-0">
+          </AnimatedPanelCard>
+
+          {/* Recent Patients */}
+          <AnimatedPanelCard title="Recent Patients" delay={0.5}>
+            {loading ? (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="py-8 flex justify-center"
+              >
+                <motion.div
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                  className="w-6 h-6 border-2 border-primary/30 border-t-primary rounded-full"
+                />
+              </motion.div>
+            ) : (summary?.recentPatients.length ?? 0) === 0 ? (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="py-8 text-center"
+              >
+                <p className="text-sm text-text-secondary font-sans">No patients registered yet.</p>
+              </motion.div>
+            ) : (
+              summary?.recentPatients.map((patient, idx) => (
+                <AnimatedListItem key={patient.id} index={idx}>
+                  <div className="min-w-0 flex-1">
                     <p className="font-sans text-sm font-semibold text-text-primary truncate">
-                      {p.first_name} {p.last_name}
+                      {patient.first_name} {patient.last_name}
                     </p>
-                    <p className="font-sans text-xs text-text-secondary truncate">{p.phone || p.email || "No contact on file"}</p>
+                    <p className="font-sans text-xs text-text-secondary truncate">
+                      {patient.phone || patient.email || "No contact on file"}
+                    </p>
                   </div>
-                  <span className="font-sans text-[11px] text-slate-400 shrink-0">{p.patient_code}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
+                  <motion.span
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: idx * 0.06 + 0.5 }}
+                    className="font-sans text-[11px] text-slate-400 shrink-0 font-medium"
+                  >
+                    {patient.patient_code}
+                  </motion.span>
+                </AnimatedListItem>
+              ))
+            )}
+          </AnimatedPanelCard>
+        </motion.div>
+      </motion.div>
     </div>
   );
 }

@@ -2,10 +2,10 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Trash2, Mail } from "lucide-react";
-import Topbar from "../components/Topbar";
+import AnimatedTopbar from "../components/AnimatedTopbar";
 import SearchInput from "../components/SearchInput";
 import DataTable, { Column } from "../components/DataTable";
-import StatusBadge from "../components/StatusBadge";
+import AnimatedStatusBadge from "../components/AnimatedStatusBadge";
 import ConfirmModal from "../components/ConfirmModal";
 import { useToast } from "../components/ToastProvider";
 import { useDebounce } from "@/lib/hooks/useDebounce";
@@ -86,7 +86,7 @@ export default function ContactInquiriesPage() {
       key: "name",
       header: "From",
       render: (c) => (
-        <div>
+        <div className="flex flex-col">
           <p className="font-semibold">{c.name}</p>
           <p className="text-xs text-text-secondary flex items-center gap-1">
             <Mail className="w-3 h-3" /> {c.email}
@@ -131,8 +131,8 @@ export default function ContactInquiriesPage() {
   ];
 
   return (
-    <div>
-      <Topbar title="Contact Inquiries" />
+    <div className="flex flex-col">
+      <AnimatedTopbar  title="Contact Inquiries" />
       <div className="p-6 md:p-10 flex flex-col gap-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <SearchInput value={search} onChange={setSearch} placeholder="Search by name, email, or subject..." />
@@ -171,3 +171,7 @@ export default function ContactInquiriesPage() {
     </div>
   );
 }
+
+
+
+

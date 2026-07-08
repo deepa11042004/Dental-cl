@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Building2, Mail, Phone, MapPin, Link2 } from "lucide-react";
-import Topbar from "../components/Topbar";
+import AnimatedTopbar from "../components/AnimatedTopbar";
 import Spinner from "../components/Spinner";
 import { getErrorMessage } from "@/lib/api/types";
 import { useToast } from "../components/ToastProvider";
@@ -97,7 +97,7 @@ export default function SettingsPage() {
 
   return (
     <div>
-      <Topbar title="Website Settings" />
+      <AnimatedTopbar title="Website Settings" />
       <div className="p-6 md:p-10">
         <div className="max-w-4xl mx-auto">
           {/* Header */}
@@ -271,3 +271,4 @@ export default function SettingsPage() {
     </div>
   );
 }
+

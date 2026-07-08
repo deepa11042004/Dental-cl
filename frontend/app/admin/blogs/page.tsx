@@ -1,11 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { Plus, Pencil, Trash2, ImageOff } from "lucide-react";
-import Topbar from "../components/Topbar";
+import AnimatedTopbar from "../components/AnimatedTopbar";
 import SearchInput from "../components/SearchInput";
 import DataTable, { Column } from "../components/DataTable";
-import StatusBadge from "../components/StatusBadge";
+import AnimatedStatusBadge from "../components/AnimatedStatusBadge";
 import ConfirmModal from "../components/ConfirmModal";
 import { useToast } from "../components/ToastProvider";
 import { useDebounce } from "@/lib/hooks/useDebounce";
@@ -97,7 +98,7 @@ export default function BlogsPage() {
       key: "title",
       header: "Title",
       render: (b) => (
-        <div>
+        <div className="flex flex-col">
           <p className="font-semibold line-clamp-1 max-w-xs">{b.title}</p>
           <p className="text-xs text-text-secondary">/{b.slug}</p>
         </div>
@@ -110,7 +111,7 @@ export default function BlogsPage() {
       header: "Status",
       render: (b) => (
         <button onClick={() => handleTogglePublish(b)} title="Toggle publish status">
-          <StatusBadge status={b.status} />
+          <AnimatedStatusBadge status={b.status} />
         </button>
       ),
     },
@@ -142,8 +143,8 @@ export default function BlogsPage() {
   ];
 
   return (
-    <div>
-      <Topbar title="Blogs" />
+    <div className="flex flex-col">
+      <AnimatedTopbar  title="Blogs" />
       <div className="p-6 md:p-10 flex flex-col gap-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <SearchInput value={search} onChange={setSearch} placeholder="Search blog posts..." />
@@ -182,3 +183,7 @@ export default function BlogsPage() {
     </div>
   );
 }
+
+
+
+

@@ -2,10 +2,11 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Plus, Pencil, Trash2, ImageOff } from "lucide-react";
-import Topbar from "../components/Topbar";
+import { motion } from "framer-motion";
+import AnimatedTopbar from "../components/AnimatedTopbar";
 import SearchInput from "../components/SearchInput";
 import DataTable, { Column } from "../components/DataTable";
-import StatusBadge from "../components/StatusBadge";
+import AnimatedStatusBadge from "../components/AnimatedStatusBadge";
 import ConfirmModal from "../components/ConfirmModal";
 import { useToast } from "../components/ToastProvider";
 import { useDebounce } from "@/lib/hooks/useDebounce";
@@ -103,7 +104,7 @@ export default function DoctorsPage() {
         </div>
       ),
     },
-    { key: "status", header: "Status", render: (d) => <StatusBadge status={d.status} /> },
+    { key: "status", header: "Status", render: (d) => <AnimatedStatusBadge status={d.status} /> },
     {
       key: "actions",
       header: "Actions",
@@ -132,21 +133,38 @@ export default function DoctorsPage() {
   ];
 
   return (
-    <div>
-      <Topbar title="Doctors" />
-      <div className="p-6 md:p-10 flex flex-col gap-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="flex flex-col min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50/50">
+      <AnimatedTopbar title="Doctors" />
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.4 }}
+        className="flex-1 px-6 md:px-10 py-8 md:py-12 flex flex-col gap-6"
+      >
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1, duration: 0.4 }}
+          className="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        >
           <SearchInput value={search} onChange={setSearch} placeholder="Search by name, specialization, email..." />
-          <button
+
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
             onClick={() => {
               setEditingDoctor(null);
               setModalOpen(true);
             }}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white font-poppins font-bold text-sm shadow-md shadow-primary/20 transition-colors w-fit"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-primary to-primary-dark hover:shadow-lg text-white font-poppins font-bold text-sm shadow-md shadow-primary/20 transition-all w-fit"
           >
-            <Plus className="w-4 h-4" /> Add Doctor
-          </button>
-        </div>
+            <motion.div animate={{ rotate: 360 }} transition={{ duration: 20, repeat: Infinity, ease: "linear" }}>
+              <Plus className="w-4 h-4" />
+            </motion.div>
+            Add Doctor
+          </motion.button>
+        </motion.div>
 
         <DataTable
           columns={columns}
@@ -157,7 +175,7 @@ export default function DoctorsPage() {
           pagination={{ totalItems, totalPages, currentPage: page, pageSize: 10 }}
           onPageChange={setPage}
         />
-      </div>
+      </motion.div>
 
       <DoctorFormModal
         open={modalOpen}
@@ -177,3 +195,5 @@ export default function DoctorsPage() {
     </div>
   );
 }
+
+

@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { Plus, Pencil, Trash2, ImageOff } from "lucide-react";
-import Topbar from "../components/Topbar";
+import AnimatedTopbar from "../components/AnimatedTopbar";
 import DataTable, { Column } from "../components/DataTable";
 import ConfirmModal from "../components/ConfirmModal";
 import { useToast } from "../components/ToastProvider";
@@ -72,7 +73,7 @@ export default function GalleryPage() {
       key: "title",
       header: "Title",
       render: (g) => (
-        <div>
+        <div className="flex flex-col">
           <p className="font-semibold">{g.title}</p>
           <p className="text-xs text-text-secondary">{g.Treatment?.treatment_name}</p>
         </div>
@@ -107,8 +108,8 @@ export default function GalleryPage() {
   ];
 
   return (
-    <div>
-      <Topbar title="Smile Gallery" />
+    <div className="flex flex-col">
+      <AnimatedTopbar  title="Smile Gallery" />
       <div className="p-6 md:p-10 flex flex-col gap-5">
         <div className="flex justify-end">
           <button
@@ -157,3 +158,6 @@ function Thumb({ url }: { url: string | null }) {
     </div>
   );
 }
+
+
+

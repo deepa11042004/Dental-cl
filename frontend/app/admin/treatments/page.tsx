@@ -1,11 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { Plus, Pencil, Trash2, ImageOff } from "lucide-react";
-import Topbar from "../components/Topbar";
+import AnimatedTopbar from "../components/AnimatedTopbar";
 import SearchInput from "../components/SearchInput";
 import DataTable, { Column } from "../components/DataTable";
-import StatusBadge from "../components/StatusBadge";
+import AnimatedStatusBadge from "../components/AnimatedStatusBadge";
 import ConfirmModal from "../components/ConfirmModal";
 import { useToast } from "../components/ToastProvider";
 import { useDebounce } from "@/lib/hooks/useDebounce";
@@ -86,7 +87,7 @@ export default function TreatmentsPage() {
       key: "treatment_name",
       header: "Name",
       render: (t) => (
-        <div>
+        <div className="flex flex-col">
           <p className="font-semibold">{t.treatment_name}</p>
           <p className="text-xs text-text-secondary line-clamp-1">{t.short_description}</p>
         </div>
@@ -94,7 +95,7 @@ export default function TreatmentsPage() {
     },
     { key: "duration", header: "Duration", render: (t) => t.duration || "-" },
     { key: "price", header: "Price", render: (t) => (t.price ? `₹${Number(t.price).toLocaleString("en-IN")}` : "-") },
-    { key: "status", header: "Status", render: (t) => <StatusBadge status={t.status} /> },
+    { key: "status", header: "Status", render: (t) => <AnimatedStatusBadge status={t.status} /> },
     {
       key: "actions",
       header: "Actions",
@@ -123,8 +124,8 @@ export default function TreatmentsPage() {
   ];
 
   return (
-    <div>
-      <Topbar title="Treatments" />
+    <div className="flex flex-col">
+      <AnimatedTopbar  title="Treatments" />
       <div className="p-6 md:p-10 flex flex-col gap-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <SearchInput value={search} onChange={setSearch} placeholder="Search treatments..." />
@@ -163,3 +164,7 @@ export default function TreatmentsPage() {
     </div>
   );
 }
+
+
+
+
