@@ -4,193 +4,25 @@
 
 Executing (default): SELECT 1+1 AS result
 Database connection established successfully.
-Dental Clinic CRM API running on port 5000 [development]
-Executing (default): SELECT `id`, `full_name`, `email`, `password_hash`, `role`, `status`, `last_login`, `created_at`, `created_patients_by_admin_id` FROM `admin_users` AS `AdminUser` WHERE `AdminUser`.`email` = 'admin@auradentaldelhi.in';
-Executing (default): UPDATE `admin_users` SET `last_login`=? WHERE `id` = ?
-[0mPOST /api/auth/login [32m200[0m 112.752 ms - 456[0m
-Executing (default): SELECT `id`, `full_name`, `email`, `password_hash`, `role`, `status`, `last_login`, `created_at`, `created_patients_by_admin_id` FROM `admin_users` AS `AdminUser` WHERE `AdminUser`.`id` = '7940d319-beeb-4fdc-9747-95b65874be62';
-Executing (default): SELECT `id`, `clinic_name`, `clinic_address`, `clinic_phone`, `clinic_email`, `whatsapp_number`, `google_map_link`, `about_us_content`, `logo`, `created_at`, `updated_by_admin_id` FROM `website_settings` AS `WebsiteSettings` LIMIT 1;
-[ERROR] PUT /api/settings -> ValidationError [SequelizeValidationError]: notNull Violation: WebsiteSettings.clinic_name cannot be null
-    at InstanceValidator._validate (D:\Projects\Dental-cl\backend\node_modules\sequelize\lib\instance-validator.js:50:13)
+node:events:487
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: listen EADDRINUSE: address already in use :::5000
+    at Server.setupListenHandle [as _listen2] (node:net:2009:16)
+    at listenInCluster (node:net:2066:12)
+    at Server.listen (node:net:2171:7)
+    at app.listen (D:\Projects\Dental-cl\backend\node_modules\express\lib\application.js:635:24)
+    at start (D:\Projects\Dental-cl\backend\src\server.js:10:9)
     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
-    at async InstanceValidator._validateAndRunHooks (D:\Projects\Dental-cl\backend\node_modules\sequelize\lib\instance-validator.js:60:7)
-    at async InstanceValidator.validate (D:\Projects\Dental-cl\backend\node_modules\sequelize\lib\instance-validator.js:54:12)
-    at async model.save (D:\Projects\Dental-cl\backend\node_modules\sequelize\lib\model.js:2426:7)
-    at async WebsiteSettings.create (D:\Projects\Dental-cl\backend\node_modules\sequelize\lib\model.js:1362:12)
-    at async Object.findOne (D:\Projects\Dental-cl\backend\src\repositories\webSetting.repository.js:7:18)
-    at async Object.get (D:\Projects\Dental-cl\backend\src\services\webSetting.service.js:6:12)
-    at async Object.update (D:\Projects\Dental-cl\backend\src\services\webSetting.service.js:10:22)
-    at async D:\Projects\Dental-cl\backend\src\controllers\webSetting.controller.js:14:20 {
-  errors: [
-    ValidationErrorItem {
-      message: 'WebsiteSettings.clinic_name cannot be null',
-      type: 'notNull Violation',
-      path: 'clinic_name',
-      value: null,
-      origin: 'CORE',
-      instance: [WebsiteSettings],
-      validatorKey: 'is_null',
-      validatorName: null,
-      validatorArgs: []
-    }
-  ]
+Emitted 'error' event on Server instance at:
+    at emitErrorNT (node:net:2045:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 5000
 }
-[0mPUT /api/settings [33m400[0m 7.835 ms - 137[0m
-Executing (default): SELECT `id`, `clinic_name`, `clinic_address`, `clinic_phone`, `clinic_email`, `whatsapp_number`, `google_map_link`, `about_us_content`, `logo`, `created_at`, `updated_by_admin_id` FROM `website_settings` AS `WebsiteSettings` LIMIT 1;
-[ERROR] GET /api/settings -> ValidationError [SequelizeValidationError]: notNull Violation: WebsiteSettings.clinic_name cannot be null
-    at InstanceValidator._validate (D:\Projects\Dental-cl\backend\node_modules\sequelize\lib\instance-validator.js:50:13)
-    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
-    at async InstanceValidator._validateAndRunHooks (D:\Projects\Dental-cl\backend\node_modules\sequelize\lib\instance-validator.js:60:7)
-    at async InstanceValidator.validate (D:\Projects\Dental-cl\backend\node_modules\sequelize\lib\instance-validator.js:54:12)
-    at async model.save (D:\Projects\Dental-cl\backend\node_modules\sequelize\lib\model.js:2426:7)
-    at async WebsiteSettings.create (D:\Projects\Dental-cl\backend\node_modules\sequelize\lib\model.js:1362:12)
-    at async Object.findOne (D:\Projects\Dental-cl\backend\src\repositories\webSetting.repository.js:7:18)
-    at async Object.get (D:\Projects\Dental-cl\backend\src\services\webSetting.service.js:6:12)
-    at async D:\Projects\Dental-cl\backend\src\controllers\webSetting.controller.js:8:20 {
-  errors: [
-    ValidationErrorItem {
-      message: 'WebsiteSettings.clinic_name cannot be null',
-      type: 'notNull Violation',
-      path: 'clinic_name',
-      value: null,
-      origin: 'CORE',
-      instance: [WebsiteSettings],
-      validatorKey: 'is_null',
-      validatorName: null,
-      validatorArgs: []
-    }
-  ]
-}
-[0mGET /api/settings [33m400[0m 2.649 ms - 137[0m
-Executing (default): SELECT `id`, `treatment_name`, `short_description`, `admin_id`, `full_description`, `treatment_image`, `duration`, `price`, `status`, `created_at` FROM `treatments` AS `Treatment` WHERE `Treatment`.`status` = 'active' ORDER BY `Treatment`.`treatment_name` ASC;
-Executing (default): SELECT `id`, `name`, `specialization`, `admin_id`, `qualification`, `experience_years`, `description`, `profile_image`, `email`, `phone`, `status`, `created_at` FROM `doctors` AS `Doctor` WHERE `Doctor`.`status` = 'active' ORDER BY `Doctor`.`name` ASC;
-Executing (default): SELECT `Gallery`.`id`, `Gallery`.`title`, `Gallery`.`before_image`, `Gallery`.`after_image`, `Gallery`.`treatment_id`, `Gallery`.`admin_id`, `Gallery`.`description`, `Gallery`.`created_at`, `Treatment`.`id` AS `Treatment.id`, `Treatment`.`treatment_name` AS `Treatment.treatment_name`, `Treatment`.`duration` AS `Treatment.duration` FROM `gallery` AS `Gallery` LEFT OUTER JOIN `treatments` AS `Treatment` ON `Gallery`.`treatment_id` = `Treatment`.`id` ORDER BY `Gallery`.`created_at` DESC;
-Executing (default): SELECT `id`, `patient_name`, `rating`, `admin_id`, `review_text`, `patient_image`, `treatment_received`, `patient_id`, `created_at` FROM `testimonials` AS `Testimonial` ORDER BY `Testimonial`.`created_at` DESC;
-[0mGET /api/treatments/active [32m200[0m 120.922 ms - 926[0m
-Executing (default): SELECT `Blog`.`id`, `Blog`.`title`, `Blog`.`slug`, `Blog`.`featured_image`, `Blog`.`short_description`, `Blog`.`content`, `Blog`.`author_id`, `Blog`.`publish_date`, `Blog`.`status`, `Blog`.`created_at`, `author`.`id` AS `author.id`, `author`.`full_name` AS `author.full_name` FROM `blogs` AS `Blog` LEFT OUTER JOIN `admin_users` AS `author` ON `Blog`.`author_id` = `author`.`id` WHERE `Blog`.`status` = 'published' ORDER BY `Blog`.`publish_date` DESC, `Blog`.`created_at` DESC;
-[0mGET /api/testimonials/public [32m200[0m 50.045 ms - 448[0m
-[0mGET /api/blogs/published [32m200[0m 63.133 ms - 992[0m
-[0mGET /api/doctors/active [36m304[0m 123.951 ms - -[0m
-[0mGET /api/gallery/public [32m200[0m 98.873 ms - 608[0m
-Executing (default): SELECT `id`, `treatment_name`, `short_description`, `admin_id`, `full_description`, `treatment_image`, `duration`, `price`, `status`, `created_at` FROM `treatments` AS `Treatment` WHERE `Treatment`.`status` = 'active' ORDER BY `Treatment`.`treatment_name` ASC;
-Executing (default): SELECT `id`, `name`, `specialization`, `admin_id`, `qualification`, `experience_years`, `description`, `profile_image`, `email`, `phone`, `status`, `created_at` FROM `doctors` AS `Doctor` WHERE `Doctor`.`status` = 'active' ORDER BY `Doctor`.`name` ASC;
-[0mGET /api/treatments/active [36m304[0m 18.230 ms - -[0m
-[0mGET /api/doctors/active [36m304[0m 22.997 ms - -[0m
-[0mGET /uploads/treatments/8df49aaf-8a32-4853-870c-fab533ac0c86.png [36m304[0m 15.525 ms - -[0m
-[0mGET /uploads/testimonials/9f0021c5-62b8-45a9-8018-d599dd9bbfe4.png [36m304[0m 4.815 ms - -[0m
-[0mGET /uploads/doctors/6ab6be60-f6dc-4178-8218-9cc568bb82d0.png [36m304[0m 3.271 ms - -[0m
-[0mGET /uploads/gallery/a5ef2ff6-49ea-46e1-980a-deaa3b7f6236.png [36m304[0m 4.537 ms - -[0m
-[0mGET /uploads/gallery/4acdbb12-0f8f-4cda-90a7-0a82cb0a6ed4.png [36m304[0m 4.589 ms - -[0m
-[ERROR] GET / -> AppError: Route not found: /
-    at notFound (D:\Projects\Dental-cl\backend\src\middlewares\error.middleware.js:6:8)
-    at Layer.handle [as handle_request] (D:\Projects\Dental-cl\backend\node_modules\express\lib\router\layer.js:95:5)
-    at trim_prefix (D:\Projects\Dental-cl\backend\node_modules\express\lib\router\index.js:328:13)
-    at D:\Projects\Dental-cl\backend\node_modules\express\lib\router\index.js:286:9
-    at router.process_params (D:\Projects\Dental-cl\backend\node_modules\express\lib\router\index.js:346:12)
-    at next (D:\Projects\Dental-cl\backend\node_modules\express\lib\router\index.js:280:10)
-    at D:\Projects\Dental-cl\backend\node_modules\express-rate-limit\dist\index.cjs:807:7
-    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
-    at async D:\Projects\Dental-cl\backend\node_modules\express-rate-limit\dist\index.cjs:691:5 {
-  statusCode: 404,
-  errors: [],
-  isOperational: true
-}
-[0mGET / [33m404[0m 1.939 ms - 60[0m
-[ERROR] GET / -> AppError: Route not found: /
-    at notFound (D:\Projects\Dental-cl\backend\src\middlewares\error.middleware.js:6:8)
-    at Layer.handle [as handle_request] (D:\Projects\Dental-cl\backend\node_modules\express\lib\router\layer.js:95:5)
-    at trim_prefix (D:\Projects\Dental-cl\backend\node_modules\express\lib\router\index.js:328:13)
-    at D:\Projects\Dental-cl\backend\node_modules\express\lib\router\index.js:286:9
-    at router.process_params (D:\Projects\Dental-cl\backend\node_modules\express\lib\router\index.js:346:12)
-    at next (D:\Projects\Dental-cl\backend\node_modules\express\lib\router\index.js:280:10)
-    at D:\Projects\Dental-cl\backend\node_modules\express-rate-limit\dist\index.cjs:807:7
-    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
-    at async D:\Projects\Dental-cl\backend\node_modules\express-rate-limit\dist\index.cjs:691:5 {
-  statusCode: 404,
-  errors: [],
-  isOperational: true
-}
-[0mGET / [33m404[0m 3.013 ms - 60[0m
-[ERROR] GET /favicon.ico -> AppError: Route not found: /favicon.ico
-    at notFound (D:\Projects\Dental-cl\backend\src\middlewares\error.middleware.js:6:8)
-    at Layer.handle [as handle_request] (D:\Projects\Dental-cl\backend\node_modules\express\lib\router\layer.js:95:5)
-    at trim_prefix (D:\Projects\Dental-cl\backend\node_modules\express\lib\router\index.js:328:13)
-    at D:\Projects\Dental-cl\backend\node_modules\express\lib\router\index.js:286:9
-    at router.process_params (D:\Projects\Dental-cl\backend\node_modules\express\lib\router\index.js:346:12)
-    at next (D:\Projects\Dental-cl\backend\node_modules\express\lib\router\index.js:280:10)
-    at D:\Projects\Dental-cl\backend\node_modules\express-rate-limit\dist\index.cjs:807:7
-    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
-    at async D:\Projects\Dental-cl\backend\node_modules\express-rate-limit\dist\index.cjs:691:5 {
-  statusCode: 404,
-  errors: [],
-  isOperational: true
-}
-[0mGET /favicon.ico [33m404[0m 0.575 ms - 71[0m
-Executing (default): SELECT `id`, `full_name`, `email`, `password_hash`, `role`, `status`, `last_login`, `created_at`, `created_patients_by_admin_id` FROM `admin_users` AS `AdminUser` WHERE `AdminUser`.`id` = '7940d319-beeb-4fdc-9747-95b65874be62';
-Executing (default): SELECT count(*) AS `count` FROM `doctors` AS `Doctor`;
-Executing (default): SELECT count(*) AS `count` FROM `patients` AS `Patient`;
-Executing (default): SELECT count(*) AS `count` FROM `treatments` AS `Treatment`;
-Executing (default): SELECT count(*) AS `count` FROM `appointments` AS `Appointment`;
-Executing (default): SELECT count(*) AS `count` FROM `blogs` AS `Blog`;
-Executing (default): SELECT count(*) AS `count` FROM `testimonials` AS `Testimonial`;
-Executing (default): SELECT count(*) AS `count` FROM `contact_inquiries` AS `ContactInquiry`;
-Executing (default): SELECT `Appointment`.`id`, `Appointment`.`patient_id`, `Appointment`.`doctor_id`, `Appointment`.`treatment_id`, `Appointment`.`appointment_date`, `Appointment`.`appointment_time`, `Appointment`.`status`, `Appointment`.`remarks`, `Appointment`.`created_at`, `Patient`.`id` AS `Patient.id`, `Patient`.`first_name` AS `Patient.first_name`, `Patient`.`last_name` AS `Patient.last_name`, `Patient`.`phone` AS `Patient.phone`, `Doctor`.`id` AS `Doctor.id`, `Doctor`.`name` AS `Doctor.name`, `Treatment`.`id` AS `Treatment.id`, `Treatment`.`treatment_name` AS `Treatment.treatment_name` FROM `appointments` AS `Appointment` LEFT OUTER JOIN `patients` AS `Patient` ON `Appointment`.`patient_id` = `Patient`.`id` LEFT OUTER JOIN `doctors` AS `Doctor` ON `Appointment`.`doctor_id` = `Doctor`.`id` LEFT OUTER JOIN `treatments` AS `Treatment` ON `Appointment`.`treatment_id` = `Treatment`.`id` ORDER BY `Appointment`.`created_at` DESC LIMIT 5;
-Executing (default): SELECT `id`, `patient_code`, `first_name`, `admin_id`, `last_name`, `gender`, `date_of_birth`, `phone`, `email`, `address`, `medical_history`, `allergies`, `notes`, `created_at` FROM `patients` AS `Patient` ORDER BY `Patient`.`created_at` DESC LIMIT 5;
-[0mGET /api/dashboard [32m200[0m 56.785 ms - 2998[0m
-Executing (default): SELECT `id`, `full_name`, `email`, `password_hash`, `role`, `status`, `last_login`, `created_at`, `created_patients_by_admin_id` FROM `admin_users` AS `AdminUser` WHERE `AdminUser`.`id` = '7940d319-beeb-4fdc-9747-95b65874be62';
-Executing (default): SELECT count(*) AS `count` FROM `doctors` AS `Doctor`;
-Executing (default): SELECT count(*) AS `count` FROM `patients` AS `Patient`;
-Executing (default): SELECT count(*) AS `count` FROM `treatments` AS `Treatment`;
-Executing (default): SELECT count(*) AS `count` FROM `appointments` AS `Appointment`;
-Executing (default): SELECT count(*) AS `count` FROM `blogs` AS `Blog`;
-Executing (default): SELECT count(*) AS `count` FROM `testimonials` AS `Testimonial`;
-Executing (default): SELECT count(*) AS `count` FROM `contact_inquiries` AS `ContactInquiry`;
-Executing (default): SELECT `Appointment`.`id`, `Appointment`.`patient_id`, `Appointment`.`doctor_id`, `Appointment`.`treatment_id`, `Appointment`.`appointment_date`, `Appointment`.`appointment_time`, `Appointment`.`status`, `Appointment`.`remarks`, `Appointment`.`created_at`, `Patient`.`id` AS `Patient.id`, `Patient`.`first_name` AS `Patient.first_name`, `Patient`.`last_name` AS `Patient.last_name`, `Patient`.`phone` AS `Patient.phone`, `Doctor`.`id` AS `Doctor.id`, `Doctor`.`name` AS `Doctor.name`, `Treatment`.`id` AS `Treatment.id`, `Treatment`.`treatment_name` AS `Treatment.treatment_name` FROM `appointments` AS `Appointment` LEFT OUTER JOIN `patients` AS `Patient` ON `Appointment`.`patient_id` = `Patient`.`id` LEFT OUTER JOIN `doctors` AS `Doctor` ON `Appointment`.`doctor_id` = `Doctor`.`id` LEFT OUTER JOIN `treatments` AS `Treatment` ON `Appointment`.`treatment_id` = `Treatment`.`id` ORDER BY `Appointment`.`created_at` DESC LIMIT 5;
-Executing (default): SELECT `id`, `patient_code`, `first_name`, `admin_id`, `last_name`, `gender`, `date_of_birth`, `phone`, `email`, `address`, `medical_history`, `allergies`, `notes`, `created_at` FROM `patients` AS `Patient` ORDER BY `Patient`.`created_at` DESC LIMIT 5;
-[0mGET /api/dashboard [36m304[0m 13.747 ms - -[0m
-Executing (default): SELECT `id`, `full_name`, `email`, `password_hash`, `role`, `status`, `last_login`, `created_at`, `created_patients_by_admin_id` FROM `admin_users` AS `AdminUser` WHERE `AdminUser`.`id` = '7940d319-beeb-4fdc-9747-95b65874be62';
-[0mPOST /api/auth/logout [32m200[0m 1.660 ms - 62[0m
-Executing (default): SELECT `id`, `full_name`, `email`, `password_hash`, `role`, `status`, `last_login`, `created_at`, `created_patients_by_admin_id` FROM `admin_users` AS `AdminUser` WHERE `AdminUser`.`email` = 'admin@auradentaldelhi.in';
-Executing (default): UPDATE `admin_users` SET `last_login`=? WHERE `id` = ?
-[0mPOST /api/auth/login [32m200[0m 88.464 ms - 456[0m
-Executing (default): SELECT `id`, `full_name`, `email`, `password_hash`, `role`, `status`, `last_login`, `created_at`, `created_patients_by_admin_id` FROM `admin_users` AS `AdminUser` WHERE `AdminUser`.`id` = '7940d319-beeb-4fdc-9747-95b65874be62';
-Executing (default): SELECT count(*) AS `count` FROM `doctors` AS `Doctor`;
-Executing (default): SELECT count(*) AS `count` FROM `patients` AS `Patient`;
-Executing (default): SELECT count(*) AS `count` FROM `treatments` AS `Treatment`;
-Executing (default): SELECT count(*) AS `count` FROM `appointments` AS `Appointment`;
-Executing (default): SELECT count(*) AS `count` FROM `blogs` AS `Blog`;
-Executing (default): SELECT count(*) AS `count` FROM `testimonials` AS `Testimonial`;
-Executing (default): SELECT count(*) AS `count` FROM `contact_inquiries` AS `ContactInquiry`;
-Executing (default): SELECT `Appointment`.`id`, `Appointment`.`patient_id`, `Appointment`.`doctor_id`, `Appointment`.`treatment_id`, `Appointment`.`appointment_date`, `Appointment`.`appointment_time`, `Appointment`.`status`, `Appointment`.`remarks`, `Appointment`.`created_at`, `Patient`.`id` AS `Patient.id`, `Patient`.`first_name` AS `Patient.first_name`, `Patient`.`last_name` AS `Patient.last_name`, `Patient`.`phone` AS `Patient.phone`, `Doctor`.`id` AS `Doctor.id`, `Doctor`.`name` AS `Doctor.name`, `Treatment`.`id` AS `Treatment.id`, `Treatment`.`treatment_name` AS `Treatment.treatment_name` FROM `appointments` AS `Appointment` LEFT OUTER JOIN `patients` AS `Patient` ON `Appointment`.`patient_id` = `Patient`.`id` LEFT OUTER JOIN `doctors` AS `Doctor` ON `Appointment`.`doctor_id` = `Doctor`.`id` LEFT OUTER JOIN `treatments` AS `Treatment` ON `Appointment`.`treatment_id` = `Treatment`.`id` ORDER BY `Appointment`.`created_at` DESC LIMIT 5;
-Executing (default): SELECT `id`, `patient_code`, `first_name`, `admin_id`, `last_name`, `gender`, `date_of_birth`, `phone`, `email`, `address`, `medical_history`, `allergies`, `notes`, `created_at` FROM `patients` AS `Patient` ORDER BY `Patient`.`created_at` DESC LIMIT 5;
-[0mGET /api/dashboard [36m304[0m 16.855 ms - -[0m
-Executing (default): SELECT `id`, `full_name`, `email`, `password_hash`, `role`, `status`, `last_login`, `created_at`, `created_patients_by_admin_id` FROM `admin_users` AS `AdminUser` WHERE `AdminUser`.`id` = '7940d319-beeb-4fdc-9747-95b65874be62';
-Executing (default): SELECT count(*) AS `count` FROM `doctors` AS `Doctor`;
-Executing (default): SELECT count(*) AS `count` FROM `patients` AS `Patient`;
-Executing (default): SELECT count(*) AS `count` FROM `treatments` AS `Treatment`;
-Executing (default): SELECT count(*) AS `count` FROM `appointments` AS `Appointment`;
-Executing (default): SELECT count(*) AS `count` FROM `blogs` AS `Blog`;
-Executing (default): SELECT count(*) AS `count` FROM `testimonials` AS `Testimonial`;
-Executing (default): SELECT count(*) AS `count` FROM `contact_inquiries` AS `ContactInquiry`;
-Executing (default): SELECT `Appointment`.`id`, `Appointment`.`patient_id`, `Appointment`.`doctor_id`, `Appointment`.`treatment_id`, `Appointment`.`appointment_date`, `Appointment`.`appointment_time`, `Appointment`.`status`, `Appointment`.`remarks`, `Appointment`.`created_at`, `Patient`.`id` AS `Patient.id`, `Patient`.`first_name` AS `Patient.first_name`, `Patient`.`last_name` AS `Patient.last_name`, `Patient`.`phone` AS `Patient.phone`, `Doctor`.`id` AS `Doctor.id`, `Doctor`.`name` AS `Doctor.name`, `Treatment`.`id` AS `Treatment.id`, `Treatment`.`treatment_name` AS `Treatment.treatment_name` FROM `appointments` AS `Appointment` LEFT OUTER JOIN `patients` AS `Patient` ON `Appointment`.`patient_id` = `Patient`.`id` LEFT OUTER JOIN `doctors` AS `Doctor` ON `Appointment`.`doctor_id` = `Doctor`.`id` LEFT OUTER JOIN `treatments` AS `Treatment` ON `Appointment`.`treatment_id` = `Treatment`.`id` ORDER BY `Appointment`.`created_at` DESC LIMIT 5;
-Executing (default): SELECT `id`, `patient_code`, `first_name`, `admin_id`, `last_name`, `gender`, `date_of_birth`, `phone`, `email`, `address`, `medical_history`, `allergies`, `notes`, `created_at` FROM `patients` AS `Patient` ORDER BY `Patient`.`created_at` DESC LIMIT 5;
-[0mGET /api/dashboard [36m304[0m 5.868 ms - -[0m
-Executing (default): SELECT `id`, `treatment_name`, `short_description`, `admin_id`, `full_description`, `treatment_image`, `duration`, `price`, `status`, `created_at` FROM `treatments` AS `Treatment` WHERE `Treatment`.`status` = 'active' ORDER BY `Treatment`.`treatment_name` ASC;
-Executing (default): SELECT `id`, `name`, `specialization`, `admin_id`, `qualification`, `experience_years`, `description`, `profile_image`, `email`, `phone`, `status`, `created_at` FROM `doctors` AS `Doctor` WHERE `Doctor`.`status` = 'active' ORDER BY `Doctor`.`name` ASC;
-Executing (default): SELECT `Gallery`.`id`, `Gallery`.`title`, `Gallery`.`before_image`, `Gallery`.`after_image`, `Gallery`.`treatment_id`, `Gallery`.`admin_id`, `Gallery`.`description`, `Gallery`.`created_at`, `Treatment`.`id` AS `Treatment.id`, `Treatment`.`treatment_name` AS `Treatment.treatment_name`, `Treatment`.`duration` AS `Treatment.duration` FROM `gallery` AS `Gallery` LEFT OUTER JOIN `treatments` AS `Treatment` ON `Gallery`.`treatment_id` = `Treatment`.`id` ORDER BY `Gallery`.`created_at` DESC;
-Executing (default): SELECT `id`, `patient_name`, `rating`, `admin_id`, `review_text`, `patient_image`, `treatment_received`, `patient_id`, `created_at` FROM `testimonials` AS `Testimonial` ORDER BY `Testimonial`.`created_at` DESC;
-[0mGET /api/treatments/active [36m304[0m 22.559 ms - -[0m
-Executing (default): SELECT `Blog`.`id`, `Blog`.`title`, `Blog`.`slug`, `Blog`.`featured_image`, `Blog`.`short_description`, `Blog`.`content`, `Blog`.`author_id`, `Blog`.`publish_date`, `Blog`.`status`, `Blog`.`created_at`, `author`.`id` AS `author.id`, `author`.`full_name` AS `author.full_name` FROM `blogs` AS `Blog` LEFT OUTER JOIN `admin_users` AS `author` ON `Blog`.`author_id` = `author`.`id` WHERE `Blog`.`status` = 'published' ORDER BY `Blog`.`publish_date` DESC, `Blog`.`created_at` DESC;
-[0mGET /api/testimonials/public [36m304[0m 13.009 ms - -[0m
-[0mGET /api/blogs/published [36m304[0m 11.928 ms - -[0m
-[0mGET /api/doctors/active [36m304[0m 24.663 ms - -[0m
-[0mGET /api/gallery/public [36m304[0m 19.932 ms - -[0m
-Executing (default): SELECT `id`, `treatment_name`, `short_description`, `admin_id`, `full_description`, `treatment_image`, `duration`, `price`, `status`, `created_at` FROM `treatments` AS `Treatment` WHERE `Treatment`.`status` = 'active' ORDER BY `Treatment`.`treatment_name` ASC;
-Executing (default): SELECT `id`, `name`, `specialization`, `admin_id`, `qualification`, `experience_years`, `description`, `profile_image`, `email`, `phone`, `status`, `created_at` FROM `doctors` AS `Doctor` WHERE `Doctor`.`status` = 'active' ORDER BY `Doctor`.`name` ASC;
-[0mGET /api/treatments/active [36m304[0m 16.686 ms - -[0m
-[0mGET /api/doctors/active [36m304[0m 14.056 ms - -[0m
-[0mGET /uploads/treatments/8df49aaf-8a32-4853-870c-fab533ac0c86.png [36m304[0m 5.180 ms - -[0m
-[0mGET /uploads/testimonials/9f0021c5-62b8-45a9-8018-d599dd9bbfe4.png [36m304[0m 4.033 ms - -[0m
-[0mGET /uploads/doctors/6ab6be60-f6dc-4178-8218-9cc568bb82d0.png [36m304[0m 1.520 ms - -[0m
-[0mGET /uploads/gallery/a5ef2ff6-49ea-46e1-980a-deaa3b7f6236.png [36m304[0m 1.497 ms - -[0m
-[0mGET /uploads/gallery/4acdbb12-0f8f-4cda-90a7-0a82cb0a6ed4.png [36m304[0m 1.247 ms - -[0m
+
+Node.js v24.18.0
